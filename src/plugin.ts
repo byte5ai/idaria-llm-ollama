@@ -1,5 +1,5 @@
 /**
- * @omadia/plugin-llm-ollama — entry point.
+ * @idaria/plugin-llm-ollama — entry point.
  *
  * Ollama exposes an OpenAI-compatible Chat Completions API on `/v1`, so this
  * provider needs NO runtime provider code: the kernel reads the `llm_provider`
@@ -15,7 +15,7 @@
  * daemon with the desired models pulled (`ollama pull <model>`); the base URL is
  * configurable via the manifest setup field `ollama_base_url`.
  */
-import type { PluginContext } from '@omadia/plugin-api';
+import type { PluginContext } from '@idaria/plugin-api';
 
 export interface OllamaPluginHandle {
   close(): Promise<void>;

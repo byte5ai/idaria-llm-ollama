@@ -1,6 +1,6 @@
 /**
  * Validates manifest.yaml's `llm_provider` block against the same invariants
- * the omadia core model registry enforces (see middleware's
+ * the idaria core model registry enforces (see middleware's
  * `parseLlmProviderManifestBlock` + `registerExternalModels`), so the plugin
  * can't ship a manifest core would reject at load.
  *

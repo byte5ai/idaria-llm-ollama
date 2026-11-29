@@ -1,16 +1,16 @@
 <div align="center">
 
-# @omadia/plugin-llm-ollama
+# @idaria/plugin-llm-ollama
 
-### Run your whole omadia team locally on Ollama, with no API key and no data leaving the machine.
+### Run your whole idaria team locally on Ollama, with no API key and no data leaving the machine.
 
-The local, keyless LLM provider for omadia. Models run on your own hardware and no prompt token leaves the machine, so this is the basis for a fully local omadia workflow: agents, internal helpers, and verifier all on local models.
+The local, keyless LLM provider for idaria. Models run on your own hardware and no prompt token leaves the machine, so this is the basis for a fully local idaria workflow: agents, internal helpers, and verifier all on local models.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
-[![Built for omadia](https://img.shields.io/badge/built%20for-omadia-2496ED.svg)](https://github.com/byte5ai/omadia)
+[![Built for idaria](https://img.shields.io/badge/built%20for-idaria-2496ED.svg)](https://github.com/byte5ai/idaria)
 [![TypeScript](https://img.shields.io/badge/built%20with-TypeScript-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-[**Main repo**](https://github.com/byte5ai/omadia) · [**Website**](https://omadia.ai) · [**Plugin hub**](https://hub.omadia.ai) · [**Models**](#models) · [**Install**](#install)
+[**Main repo**](https://github.com/byte5ai/idaria) · [**Website**](https://idaria.ai) · [**Plugin hub**](https://hub.idaria.ai) · [**Models**](#models) · [**Install**](#install)
 
 🇩🇪 Diese Anleitung gibt es auch [auf Deutsch](./README.de.md).
 
@@ -18,7 +18,7 @@ The local, keyless LLM provider for omadia. Models run on your own hardware and 
 
 ---
 
-omadia is a self-hostable agentic OS: compose multi-agent teams from signed plugins, run them on your own machine, and get an auditable trail for every action. This plugin makes Ollama one of the LLM providers those agents can run on, keeping every prompt on local hardware. Main repo: [byte5ai/omadia](https://github.com/byte5ai/omadia).
+idaria is a self-hostable agentic OS: compose multi-agent teams from signed plugins, run them on your own machine, and get an auditable trail for every action. This plugin makes Ollama one of the LLM providers those agents can run on, keeping every prompt on local hardware. Main repo: [byte5ai/idaria](https://github.com/byte5ai/idaria).
 
 ## Models
 
@@ -33,13 +33,13 @@ omadia is a self-hostable agentic OS: compose multi-agent teams from signed plug
 
 These models are not auto-pulled. Fetch each one you want with `ollama pull <model>` first, for example `ollama pull llama3.1:8b`.
 
-Agents ask for a class (`fast`, `balanced`, `frontier`). omadia maps the class to the model, so an agent never hard-codes one.
+Agents ask for a class (`fast`, `balanced`, `frontier`). idaria maps the class to the model, so an agent never hard-codes one.
 
-## How it works in omadia
+## How it works in idaria
 
-A model plugin (kind `model`); only the kernel's model gateway calls it. It is a declarative provider plugin. The manifest declares `policy.requires_api_key: false`, so on an omadia core that supports keyless providers the agent runtime publishes its chat agent without a vault key, and the admin UI drops the third-party-processing note, because a local model is not a third-party processor. On older cores, leave any non-empty placeholder in the key field, since Ollama ignores the `Authorization` header.
+A model plugin (kind `model`); only the kernel's model gateway calls it. It is a declarative provider plugin. The manifest declares `policy.requires_api_key: false`, so on an idaria core that supports keyless providers the agent runtime publishes its chat agent without a vault key, and the admin UI drops the third-party-processing note, because a local model is not a third-party processor. On older cores, leave any non-empty placeholder in the key field, since Ollama ignores the `Authorization` header.
 
-Ollama serves an OpenAI-compatible wire format under `/v1`, so omadia drives it through its built-in OpenAI-compatible adapter.
+Ollama serves an OpenAI-compatible wire format under `/v1`, so idaria drives it through its built-in OpenAI-compatible adapter.
 
 ## Prerequisites
 
@@ -50,7 +50,7 @@ Ollama serves an OpenAI-compatible wire format under `/v1`, so omadia drives it 
 
 There is no API key for this provider. You just fill the setup fields below. Assign a model to an agent first, then the channel and other agents can use it.
 
-1. Install from the [plugin hub](https://hub.omadia.ai) in the omadia admin UI (Store, Upload), or drop the built ZIP in directly.
+1. Install from the [plugin hub](https://hub.idaria.ai) in the idaria admin UI (Store, Upload), or drop the built ZIP in directly.
 2. On the admin Providers page, leave the API key blank or set a placeholder.
 3. Assign Ollama and a model to an agent: an agent, an internal helper, or the verifier.
 
@@ -70,7 +70,7 @@ npm run build   # tsc, emits dist/
 npm test        # validates manifest.yaml against core's invariants
 ```
 
-`@omadia/plugin-api` and `@omadia/llm-provider` are provided by the omadia host at runtime (optional peer deps). Link them from a local omadia checkout to build. See [byte5ai/omadia](https://github.com/byte5ai/omadia) for the layout.
+`@idaria/plugin-api` and `@idaria/llm-provider` are provided by the idaria host at runtime (optional peer deps). Link them from a local idaria checkout to build. See [byte5ai/idaria](https://github.com/byte5ai/idaria) for the layout.
 
 ## License
 
