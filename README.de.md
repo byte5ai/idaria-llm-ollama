@@ -65,12 +65,12 @@ Hinweis zum Kontext: Ollama liefert standardmäßig `num_ctx=4096`, unabhängig 
 ## Aus dem Quellcode bauen
 
 ```bash
-npm install
+npm ci
 npm run build   # tsc, schreibt dist/
 npm test        # prüft manifest.yaml gegen die Core-Invarianten
 ```
 
-`@idaria/plugin-api` und `@idaria/llm-provider` stellt der idaria-Host zur Laufzeit bereit (optionale Peer-Deps). Verlinke sie aus einem lokalen idaria-Checkout zum Bauen. Aufbau siehe [byte5ai/idaria](https://github.com/byte5ai/idaria).
+`npm ci` ist das ganze Setup: Die Typen kommen aus `@idaria/plugin-api` von npm, exakt gepinnt in `devDependencies`. Diese Version ist zugleich die Untergrenze von `compat.core` in `manifest.yaml`; `npm run package` bricht bei Abweichung ab, beide also zusammen anheben. `@idaria/plugin-api` und `@idaria/llm-provider` stellt der idaria-Host zur Laufzeit bereit (optionale Peer-Dependencies).
 
 ## Lizenz
 

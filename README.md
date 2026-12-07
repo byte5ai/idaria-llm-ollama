@@ -65,12 +65,12 @@ Context note: Ollama serves `num_ctx=4096` by default, regardless of a model's c
 ## Build from source
 
 ```bash
-npm install
+npm ci
 npm run build   # tsc, emits dist/
 npm test        # validates manifest.yaml against core's invariants
 ```
 
-`@idaria/plugin-api` and `@idaria/llm-provider` are provided by the idaria host at runtime (optional peer deps). Link them from a local idaria checkout to build. See [byte5ai/idaria](https://github.com/byte5ai/idaria) for the layout.
+`npm ci` is the whole setup: the types come from `@idaria/plugin-api` on npm, pinned exactly in `devDependencies`. That version is also the lower bound of `compat.core` in `manifest.yaml`; `npm run package` fails if they differ, so raise both together. `@idaria/plugin-api` and `@idaria/llm-provider` are provided by the idaria host at runtime (optional peer deps).
 
 ## License
 
