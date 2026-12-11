@@ -37,7 +37,7 @@ Agents ask for a class (`fast`, `balanced`, `frontier`). idaria maps the class t
 
 ## How it works in idaria
 
-A model plugin (kind `model`); only the kernel's model gateway calls it. It is a declarative provider plugin. The manifest declares `policy.requires_api_key: false`, so on an idaria kernel that supports keyless providers the agent runtime publishes its chat agent without a vault key, and the admin UI drops the third-party-processing note, because a local model is not a third-party processor. On older kernels, leave any non-empty placeholder in the key field, since Ollama ignores the `Authorization` header.
+A model plugin (kind `model`); only the kernel's model gateway calls it. It is a declarative provider plugin. The manifest declares `policy.requires_api_key: false`, so on an idaria kernel that supports keyless providers the agent runtime publishes its chat agent without a vault key, and idaria Admin drops the third-party-processing note, because a local model is not a third-party processor. On older kernels, leave any non-empty placeholder in the key field, since Ollama ignores the `Authorization` header.
 
 Ollama serves an OpenAI-compatible wire format under `/v1`, so idaria drives it through its built-in OpenAI-compatible adapter.
 
@@ -50,8 +50,8 @@ Ollama serves an OpenAI-compatible wire format under `/v1`, so idaria drives it 
 
 There is no API key for this provider. You just fill the setup fields below. Assign a model to an agent first, then the channel and other agents can use it.
 
-1. Install from the [idaria Hub](https://hub.idaria.ai) in the idaria admin UI (Store, Upload), or drop the built ZIP in directly.
-2. On the admin Providers page, leave the API key blank or set a placeholder.
+1. Install from the [idaria Hub](https://hub.idaria.ai) in idaria Admin (Store, Upload), or drop the built ZIP in directly.
+2. On the Providers page of idaria Admin, leave the API key blank or set a placeholder.
 3. Assign Ollama and a model to an agent, one of its helpers, or the fact check.
 
 ## Configuration

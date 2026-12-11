@@ -49,7 +49,7 @@ llm_provider:
   base_url_config_key: "ollama_base_url"
   # Local / self-hosted: no API key needed (Ollama is unauthenticated) and no
   # third-party processor is involved, so the agent runtime must publish its chat
-  # agent without a vault key and the admin UI must NOT show the AVV / Art. 28
+  # agent without a vault key and idaria Admin must NOT show the AVV / Art. 28
   # third-party-processing disclosure. (Requires an idaria kernel that parses this
   # `policy` block; older kernels ignore it and fall back to the key-required +
   # disclosure-shown defaults.)
@@ -135,7 +135,7 @@ playbook:
     testen: kein Token verlässt die eigene Hardware. Voraussetzung ist ein
     laufender Ollama-Daemon (https://ollama.com) und mindestens ein gepulltes
     Modell (`ollama pull llama3.1:8b`). Nach der Installation den Provider auf der
-    Admin-Providers-Seite dem gewünschten Zweck (z.B. Agenten, Helfer,
+    Providers-Seite in idaria Admin dem gewünschten Zweck (z.B. Agenten, Helfer,
     Faktenprüfung) zuweisen — der API-Key bleibt leer. Ideal für datenschutzkritische
     Szenarien (alles on-prem) und für End-to-End-Tests ohne Cloud-Kosten.
 

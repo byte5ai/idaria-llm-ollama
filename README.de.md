@@ -50,8 +50,8 @@ Ollama liefert ein OpenAI-kompatibles Wire-Format unter `/v1`, also fährt idari
 
 Für diesen Provider gibt es keinen API-Key. Du füllst nur die Setup-Felder unten aus. Weise zuerst einem Agenten ein Modell zu, danach können der Kanal und weitere Agenten ihn nutzen.
 
-1. Installiere über den [idaria Hub](https://hub.idaria.ai) in der idaria-Admin-UI (Store, Upload), oder lade das gebaute ZIP direkt hoch.
-2. Lasse auf der Admin-Providers-Seite das API-Key-Feld leer oder setze einen Platzhalter.
+1. Installiere über den [idaria Hub](https://hub.idaria.ai) in idaria Admin (Store, Upload), oder lade das gebaute ZIP direkt hoch.
+2. Lasse auf der Providers-Seite in idaria Admin das API-Key-Feld leer oder setze einen Platzhalter.
 3. Weise Ollama und ein Modell einem Agenten, einem seiner Helfer oder der Faktenprüfung zu.
 
 ## Konfiguration
