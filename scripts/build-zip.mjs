@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * build-zip.mjs — stage this connector into an uploadable hub ZIP.
+ * build-zip.mjs — stage this plugin into an uploadable store ZIP.
  *
  *     npm run package                      # → out/<id>-<version>.zip
  *
  * ## Why this exists
  *
- * Cuts the hub-uploadable release artifact of this purely declarative
- * LLM-provider plugin (no `appPackage/`, `assets/` or `skills/`, no runtime
+ * Cuts the store-uploadable release artifact of this purely declarative
+ * model-provider plugin (no `appPackage/`, `assets/` or `skills/`, no runtime
  * provider code). Same script as the sibling llm-* plugins.
  *
  * ## Archive layout: FLAT, on purpose

@@ -5,7 +5,7 @@
   "type": "module",
   "main": "dist/plugin.js",
   "types": "dist/plugin.d.ts",
-  "description": "Contributes a local Ollama instance (OpenAI-compatible) as an admin-selectable LLM provider for idaria, enabling a fully local workflow where no token leaves the machine. Declarative provider plugin — registered from its manifest, no runtime provider code.",
+  "description": "Contributes a local Ollama instance (OpenAI-compatible) as an administrator-selectable model provider for idaria, enabling a fully local workflow where no token leaves the machine. Declarative provider plugin — registered from its manifest, no runtime provider code.",
   "license": "MIT",
   "scripts": {
     "build": "tsc",
