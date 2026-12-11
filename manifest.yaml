@@ -2,13 +2,13 @@ schema_version: "1"
 
 identity:
   id: "@idaria/plugin-llm-ollama"
-  name: "Ollama (Local) LLM Provider"
+  name: "Ollama (Local) Model Provider"
   version: "0.3.0"
   # Model plugin (kind `model`): only the kernel's model gateway calls it. The provider
   # is contributed declaratively via the `llm_provider` block below.
   kind: "model"
   domain: "llm.provider.ollama"
-  description: "Macht ein lokales Ollama (OpenAI-kompatible API) als admin-wählbaren LLM-Provider in idaria verfügbar — Modelle laufen auf eigener Hardware, kein Token verlässt die Maschine. Deklarativer Provider: wird aus diesem Manifest registriert, ohne Laufzeit-Provider-Code. Damit lässt sich ein vollständig lokaler idaria-Workflow (Agenten, interne Helfer, Verifier) ohne externen Cloud-LLM testen und betreiben."
+  description: "Macht ein lokales Ollama (OpenAI-kompatible API) als vom Administrator wählbaren Modell-Provider in idaria verfügbar — Modelle laufen auf eigener Hardware, kein Token verlässt die Maschine. Deklarativer Provider: wird aus diesem Manifest registriert, ohne Laufzeit-Provider-Code. Damit lässt sich ein vollständig lokaler idaria-Workflow (Agenten, Helfer, Faktenprüfung) ohne externes Cloud-Modell testen und betreiben."
   authors:
     - name: "byte5 GmbH"
       email: "info@idaria.ai"
@@ -28,13 +28,13 @@ compat:
 lifecycle:
   entry: "dist/plugin.js"
 
-# Declarative LLM-provider contribution. The kernel reads this block at
+# Declarative model-provider contribution. The kernel reads this block at
 # manifest-load (before any plugin activates) and registers Ollama into the
 # LlmProviderCatalog + the dynamic model overlay. Ollama exposes the canonical
 # OpenAI-compatible Chat Completions wire format on /v1, so no runtime provider
 # code is needed — the built-in openai-compatible adapter drives it.
 #
-# Ollama runs locally and needs NO API key. The orchestrator tolerates an empty
+# Ollama runs locally and needs NO API key. The agent runtime tolerates an empty
 # `provider:ollama/api_key` vault entry (no Authorization header is sent), so the
 # Providers page key can be left blank. Set a key only if you front Ollama with a
 # gateway/proxy that requires bearer auth.
@@ -42,16 +42,16 @@ llm_provider:
   id: "ollama"
   label: "Ollama (local)"
   wire_format: "openai-compatible"
-  # Default for an Ollama daemon on the same host. When the middleware runs in a
+  # Default for an Ollama daemon on the same host. When the kernel runs in a
   # container, override via the setup field `ollama_base_url`, e.g.
   # http://host.docker.internal:11434/v1  (Docker Desktop) or the host IP.
   default_base_url: "http://localhost:11434/v1"
   base_url_config_key: "ollama_base_url"
   # Local / self-hosted: no API key needed (Ollama is unauthenticated) and no
-  # third-party processor is involved, so the orchestrator must publish its chat
+  # third-party processor is involved, so the agent runtime must publish its chat
   # agent without a vault key and the admin UI must NOT show the AVV / Art. 28
-  # third-party-processing disclosure. (Requires idaria core that parses this
-  # `policy` block; older cores ignore it and fall back to the key-required +
+  # third-party-processing disclosure. (Requires an idaria kernel that parses this
+  # `policy` block; older kernels ignore it and fall back to the key-required +
   # disclosure-shown defaults.)
   policy:
     requires_api_key: false
@@ -135,8 +135,8 @@ playbook:
     testen: kein Token verlässt die eigene Hardware. Voraussetzung ist ein
     laufender Ollama-Daemon (https://ollama.com) und mindestens ein gepulltes
     Modell (`ollama pull llama3.1:8b`). Nach der Installation den Provider auf der
-    Admin-Providers-Seite dem gewünschten Zweck (z.B. Agenten, interne Helfer,
-    Verifier) zuweisen — der API-Key bleibt leer. Ideal für datenschutzkritische
+    Admin-Providers-Seite dem gewünschten Zweck (z.B. Agenten, Helfer,
+    Faktenprüfung) zuweisen — der API-Key bleibt leer. Ideal für datenschutzkritische
     Szenarien (alles on-prem) und für End-to-End-Tests ohne Cloud-Kosten.
 
 permissions:
@@ -154,10 +154,10 @@ permissions:
       - "localhost"
       - "127.0.0.1"
       - "host.docker.internal"
-      # Docker-compose service DNS name: when idaria's middleware and Ollama run
+      # Docker-compose service DNS name: when the idaria kernel and Ollama run
       # in the same compose stack, the daemon is reached at http://ollama:11434.
       - "ollama"
-      # Operator-configured base URL (proxy/gateway/remote); the kernel allows its host.
+      # Administrator-configured base URL (proxy/gateway/remote); the kernel allows its host.
       - "$config.ollama_base_url"
   filesystem:
     scratch: false
