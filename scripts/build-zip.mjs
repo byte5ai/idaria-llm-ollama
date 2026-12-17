@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * build-zip.mjs — stage this connector into an uploadable hub ZIP.
+ * build-zip.mjs — stage this plugin into an uploadable store ZIP.
  *
  *     npm run package                      # → out/<id>-<version>.zip
  *
  * ## Why this exists
  *
- * Cuts the hub-uploadable release artifact of this purely declarative
- * LLM-provider plugin (no `appPackage/`, `assets/` or `skills/`, no runtime
+ * Cuts the store-uploadable release artifact of this purely declarative
+ * model-provider plugin (no `appPackage/`, `assets/` or `skills/`, no runtime
  * provider code). Same script as the sibling llm-* plugins.
  *
  * ## Archive layout: FLAT, on purpose
@@ -37,7 +37,7 @@ if (!pkg.name || !pkg.version) {
 }
 
 // --- version drift guard ---------------------------------------------------
-// The version lives in two files and the hub reads the MANIFEST, not
+// The version lives in two files and the idaria Hub reads the MANIFEST, not
 // package.json. When they disagree, the published artifact carries a
 // different version than the repository believes it cut.
 const manifestText = readFileSync(join(pkgRoot, 'manifest.yaml'), 'utf8');
@@ -48,7 +48,7 @@ if (!manifestVersion) {
 if (manifestVersion !== pkg.version) {
   throw new Error(
     `version drift: package.json says ${pkg.version}, manifest.yaml says ${manifestVersion}. ` +
-      'The hub reads the manifest — bump both.',
+      'The idaria Hub reads the manifest — bump both.',
   );
 }
 

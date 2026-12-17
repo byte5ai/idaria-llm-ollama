@@ -1,11 +1,11 @@
 /**
  * Validates manifest.yaml's `llm_provider` block against the same invariants
- * the idaria core model registry enforces (see middleware's
+ * the idaria kernel's model registry enforces (see the kernel's
  * `parseLlmProviderManifestBlock` + `registerExternalModels`), so the plugin
- * can't ship a manifest core would reject at load.
+ * can't ship a manifest the kernel would reject at load.
  *
  * Note: unlike cloud providers, Ollama is local and uses an `http://localhost`
- * base URL — core performs NO https-scheme check, so this test accepts http too.
+ * base URL — the kernel performs NO https-scheme check, so this test accepts http too.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -59,7 +59,7 @@ test('base URL is a valid http(s) URL and config key is set', () => {
     url.protocol === 'http:' || url.protocol === 'https:',
     `unexpected protocol '${url.protocol}'`,
   );
-  // Operators must be able to repoint the daemon (e.g. host.docker.internal).
+  // Administrators must be able to repoint the daemon (e.g. host.docker.internal).
   assert.equal(p.base_url_config_key, 'ollama_base_url');
 });
 

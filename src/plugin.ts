@@ -5,13 +5,13 @@
  * provider needs NO runtime provider code: the kernel reads the `llm_provider`
  * block from this plugin's `manifest.yaml` at manifest-load time and registers
  * Ollama (id, baseURL, models) into the kernel-owned `LlmProviderCatalog` BEFORE
- * any plugin activates. That ordering is what lets the orchestrator resolve the
+ * any plugin activates. That ordering is what lets the agent runtime resolve the
  * Ollama provider at its own activation regardless of plugin load order.
  *
  * `activate()` therefore only performs an optional sanity log — the provider is
  * already live by the time we get here. Ollama runs locally and needs no API
- * key: the orchestrator tolerates an empty `provider:ollama/api_key` vault entry
- * and sends no Authorization header. The operator only needs a running Ollama
+ * key: the agent runtime tolerates an empty `provider:ollama/api_key` vault entry
+ * and sends no Authorization header. The administrator only needs a running Ollama
  * daemon with the desired models pulled (`ollama pull <model>`); the base URL is
  * configurable via the manifest setup field `ollama_base_url`.
  */

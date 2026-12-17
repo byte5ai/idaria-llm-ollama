@@ -1,11 +1,11 @@
 {
   "name": "@idaria/plugin-llm-ollama",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "main": "dist/plugin.js",
   "types": "dist/plugin.d.ts",
-  "description": "Contributes a local Ollama instance (OpenAI-compatible) as an admin-selectable LLM provider for idaria, enabling a fully local workflow where no token leaves the machine. Declarative provider plugin — registered from its manifest, no runtime provider code.",
+  "description": "Contributes a local Ollama instance (OpenAI-compatible) as an administrator-selectable model provider for idaria, enabling a fully local workflow where no token leaves the machine. Declarative provider plugin — registered from its manifest, no runtime provider code.",
   "license": "MIT",
   "scripts": {
     "build": "tsc",
@@ -22,7 +22,7 @@
     "@idaria/llm-provider": { "optional": true }
   },
   "devDependencies": {
-    "@idaria/plugin-api": "1.120.0",
+    "@idaria/plugin-api": "2.0.0",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",
     "yaml": "^2.5.1"
